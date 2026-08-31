@@ -1,28 +1,37 @@
 name: Playwright Tests
 
+# Runs the suite when code is pushed or a pull request is opened or updated.
 on:
   push:
   pull_request:
 
 jobs:
   test:
+    # Ubuntu provides the system dependencies required by Playwright browsers.
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      # Retrieves the repository source and prepares the Node.js runtime.
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+      # Installs the exact locked dependency versions.
       - run: npm ci
+      # Installs Chromium, Firefox, WebKit, and their Linux dependencies.
       - run: npx playwright install --with-deps
+      # Validates TypeScript before running the tests.
       - run: npm run typecheck
+      # Runs the API suite and the UI suite in every configured browser.
       - run: npm test
         env:
+          # Provides test configuration because the local .env file is not committed.
           UI_BASE_URL: https://www.saucedemo.com
           API_BASE_URL: https://reqres.in
           SAUCE_USERNAME: standard_user
           SAUCE_PASSWORD: secret_sauce
+          # Keeps the HTML report available even when a test fails.
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
