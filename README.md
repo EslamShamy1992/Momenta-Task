@@ -77,6 +77,12 @@ npm run test:report
 
 Failure screenshots, videos, and traces are stored in `test-results/`.
 
+## Playwright MCP
+
+This project includes the Playwright MCP server through `@playwright/mcp`. Its workspace configuration is in `.vscode/mcp.json`.
+
+Playwright MCP lets compatible AI tools inspect live pages, navigate the application, interact with controls, capture browser evidence, and help generate or debug Playwright tests. It uses the locally installed project package, so the tooling version stays aligned with this repository.
+
 ## Project Structure
 
 ```text
