@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    // Supports the ESM-only Faker dependency used for test data.
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    // Enables stricter type checks for framework and test code.
+    "strict": true,
+    // Includes Node.js globals and Playwright's test types.
+    "types": ["node", "@playwright/test"]
+  },
+  // Type-checks the Playwright config, page objects, helpers, and test files.
+  "include": ["playwright.config.ts", "src/**/*.ts", "tests/**/*.ts"]
+}
